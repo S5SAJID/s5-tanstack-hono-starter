@@ -1,0 +1,41 @@
+[lint]
+typeAware = true
+ignorePatterns = ["**/*.gen.ts", "dist/**", ".output/**"]
+
+plugins = [
+  "@tanstack/eslint-plugin-router",
+  "@tanstack/eslint-plugin-query",
+  "@tanstack/eslint-plugin-start",
+]
+
+[lint.rules]
+# Your overrides from eslint.config.js
+"import/no-cycle" = "off"
+"import/order" = "off"
+"sort-imports" = "off"
+"@typescript-eslint/array-type" = "off"
+"@typescript-eslint/require-await" = "off"
+
+# Optional TanStack Start / Router rules
+"@tanstack/router/create-route-property-order" = "warn"
+"@tanstack/query/exhaustive-deps" = "error"
+"@tanstack/query/stable-query-client" = "error"
+"@tanstack/query/no-rest-destructuring" = "warn"
+
+# Block runtime imports from `backend` everywhere by default
+"no-restricted-imports" = [
+  "error",
+  { patterns = [{ group = ["**/backend", "**/backend/*", "@/backend", "@/backend/*", "~/backend", "~/backend/*"], allowTypeImports = true, message = "Do not import runtime code from backend outside the backend directory." }] }
+]
+
+# Allow files INSIDE `backend/` to freely import from `backend/`
+[[lint.overrides]]
+files = ["**/backend/**", "**/lib/backend-client.ts", "**/routes/api/**"]
+rules = { "no-restricted-imports" = "off" }
+
+
+[fmt]
+semi = false
+singleQuote = false
+trailingComma = "all"
+printWidth= 120

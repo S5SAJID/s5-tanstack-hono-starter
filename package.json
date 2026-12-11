@@ -1,0 +1,63 @@
+{
+  "name": "learn-ecomm",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "generate-routes": "vite build",
+    "build": "vite build",
+    "preview": "vite preview",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
+    "db:push": "bun drizzle-kit push",
+    "auth:gen": "bun x auth generate -y --output ./backend/db/auth.schema.ts",
+    "dev:server": "bun run --hot ./backend/index.ts"
+  },
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.17",
+    "@astryxdesign/core": "^0.7.17",
+    "@astryxdesign/theme-neutral": "^0.7.17",
+    "@electric-sql/pglite": "^0.6.1",
+    "@hono/zod-validator": "^0.9.1",
+    "@hookform/resolvers": "^7.0.13",
+    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-query-devtools": "5.108.4",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-router-devtools": "1.167.4",
+    "@tanstack/react-router-ssr-query": "1.167.3",
+    "@tanstack/react-start": "1.170.0",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "drizzle-zod": "^0.8.3",
+    "hono": "^4.13.23",
+    "nitro": "3.0.261103-rc",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.93.0",
+    "slug": "^12.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tanstack/devtools-vite": "0.8.7",
+    "@tanstack/eslint-plugin-query": "^5.108.4",
+    "@tanstack/eslint-plugin-router": "^1.162.0",
+    "@tanstack/eslint-plugin-start": "^0.1.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/slug": "^5.0.9",
+    "@vitejs/plugin-react": "^6.0.1",
+    "drizzle-kit": "^1.0.0-rc.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ]
+  }
+}
